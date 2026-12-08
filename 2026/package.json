@@ -1,12 +1,13 @@
 {
   "name": "2026",
-  "module": "index.ts",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "module": "index.ts",
   "scripts": {
     "day1": "bun run src/day1/index.js",
     "day2": "bun run src/day2/index.js",
     "day3": "bun run src/day3/index.js",
+    "day7": "bun run src/day7/index.js",
     "typecheck": "bun check"
   },
   "devDependencies": {
