@@ -3,51 +3,7 @@ import { getFile } from "../../../utils/bun/utils.js";
 const map = await getFile(import.meta.dir);
 const lines = map.split("\n");
 
-let shovel;
-
 const parseStrCord = (cord) => cord.split(",").map((val) => Number.parseInt(val));
-
-// SHOVEL is between F and C
-const parseBetween = (instruct) => {
-  const [name, twoCords] = instruct.split(" is between ");
-  const [cord1, cord2] = twoCords.split(" and ");
-  if (!allCords.has(cord1) || !allCords.has(cord2)) {
-    return true;
-  }
-
-  if (!cords.has(cord1) || !cords.has(cord2)) {
-    return false;
-  }
-
-  const [cord1X, cord1Y] = cords.get(cord1);
-  const [cord2X, cord2Y] = cords.get(cord2);
-
-  const x = (cord1X + cord2X) / 2;
-  const y = (cord1Y + cord2Y) / 2;
-  cords.set(name, [x, y]);
-  return true;
-};
-
-// C is -91,+60 from D
-const parseFrom = (instruct) => {
-  const [nameWithOffset, cord] = instruct.split(" from ");
-  const [name, offset] = nameWithOffset.split(" is ");
-  if (!allCords.has(cord)) {
-    return true;
-  }
-
-  if (!cords.has(cord)) {
-    return false;
-  }
-
-  const [parentX, parentY] = cords.get(cord);
-  const [offsetX, offsetY] = parseStrCord(offset);
-  const x = parentX + offsetX;
-  const y = parentY + offsetY;
-  cords.set(name, [x, y]);
-  return true;
-};
-
 const findInstructByName = (instruct, name) => instruct.startsWith(`${name} `);
 const getInstructName = (instruct) => instruct.split(" ")[0];
 const getCordNamesByBetween = (instruct) => {
