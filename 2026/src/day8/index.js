@@ -7,19 +7,12 @@ let passwordString = seedLine.split(": ")[1];
 const passStart = Number.parseInt(startLine.split(": ")[1]);
 const passLength = Number.parseInt(lengthLine.split(": ")[1]);
 
-let n = 1;
-
-while (true) {
-  if (passwordString.length > passLength + passStart) {
-    break;
-  }
-
+for (let n = 1; passwordString.length < passLength + passStart; n++) {
   passwordString += passwordString
     .slice(n - 1, n + n - 1)
     .split("")
     .reverse()
     .join("");
-  n += 1;
 }
 
 const part1 = passwordString.slice(passStart - 1, passStart + passLength - 1);
